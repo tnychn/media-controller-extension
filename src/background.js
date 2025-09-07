@@ -13,8 +13,9 @@ async function init(tab) {
   }
   const url = new URL(tab.url);
   const thumbnail = await (async () => {
-    if (url.hostname.match(/^(www|music)\.youtube\.com$/)) {
-      const vid = tab.url.match(/\/(?:watch\?v=|embed\/|shorts\/)([A-Za-z0-9_-]{11})/)[1];
+    const ytIdRegexp = /\/(?:watch\?v=|embed\/|shorts\/)([A-Za-z0-9_-]{11})/;
+    if (url.hostname.match(/^(www|music)\.youtube\.com$/) && tab.url.match(ytIdRegexp)) {
+      const vid = tab.url.match(ytIdRegexp)[1];
       return `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`;
     }
     return (
