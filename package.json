@@ -11,7 +11,8 @@
   "license": "MIT",
   "scripts": {
     "build": "web-ext build -s ./src -a . -n media-controller.firefox.zip",
-    "start": "web-ext run -s ./src --devtools"
+    "start": "web-ext run -s ./src --devtools",
+    "test": "node test.js"
   },
   "prettier": {
     "tabWidth": 2,
@@ -32,11 +33,16 @@
       "prettier"
     ]
   },
+  "dependencies": {
+    "geckodriver": "^6.1.0",
+    "selenium-webdriver": "^4.40.0",
+    "selenium-webext-bridge": "^0.2.0"
+  },
   "devDependencies": {
     "@types/firefox-webext-browser": "^111.0.5",
     "eslint": "^8.56.0",
     "eslint-config-prettier": "^8.10.0",
     "prettier": "^2.8.8",
-    "web-ext": "^7.10.0"
+    "web-ext": "^9.3.0"
   }
 }
